@@ -36,10 +36,18 @@ const router = createBrowserRouter([
           };
         },
       },
+    {
+          path: 'login',
+          lazy: async() => {
+            const module = await import("../pages/login/login")
 
-
-    ],
-  },
-]);
+            return {
+              Component: module.default
+                    }
+                }
+            }
+        ] 
+    },
+])
 
 export default router;
