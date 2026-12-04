@@ -1,22 +1,22 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import React from 'react'
-import { useForm } from 'react-hook-form';
-import loginSchema from './schemas/login-schema';
+import { zodResolver } from "@hookform/resolvers/zod";
+import React from "react";
+import { useForm } from "react-hook-form";
+import loginSchema from "./schemas/login-schema";
 
 const Login = () => {
-     const {
-        register,
-        handleSubmit,
-        formState: { errors, isSubmitting },
-      } = useForm({ resolver: zodResolver(loginSchema) });
-      const onSubmit = async (data) => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({ resolver: zodResolver(loginSchema) });
+  const onSubmit = async (data) => {
     console.log(data);
 
     await new Promise((resolve) => setTimeout(resolve, 5000));
   };
-   return (
+  return (
     <div className="flex w-full items-center justify-center">
-      <div className="card card-border card-md min-w-md">
+      <div className="card card-border card-md bg-pink-300 min-w-md">
         <div className="card-body">
           <h2 className="card-title">Selamat Datang</h2>
           <p>Silahkan Lengkapi Form Dibawah Ini</p>
@@ -52,7 +52,11 @@ const Login = () => {
               className="btn btn-primary"
               disabled={isSubmitting}
             >
-              {isSubmitting ? <span className="loading loading-spinner loading-sm"></span> : "Buat Akun"}
+              {isSubmitting ? (
+                <span className="loading loading-spinner loading-sm"></span>
+              ) : (
+                "Buat Akun"
+              )}
             </button>
             <button type="reset" className="btn btn-outline">
               Reset
@@ -62,6 +66,6 @@ const Login = () => {
       </div>
     </div>
   );
-}
+};
 
-export default Login
+export default Login;
