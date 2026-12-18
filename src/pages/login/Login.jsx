@@ -1,11 +1,11 @@
 import React from "react";
-import { NavLink, useNavigate } from "react-router";
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import loginSchema from "./schemas/login-schema";
 import { useState } from "react";
 import http from "../../utils/http";
+import { useNavigate } from "react-router";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -23,8 +23,6 @@ const Login = () => {
     setIsSubmit(true);
     console.log(data);
 
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-
     setIsSubmit(false);
 
     try {
@@ -34,13 +32,14 @@ const Login = () => {
       });
 
       if (response.status === 200) {
+        console.log(response);
         localStorage.setItem("paw-auth", response.data?.data?.access_token);
         localStorage.setItem(
           "paw-user",
           JSON.stringify(response.data?.data?.user),
         );
 
-        navigate("/Home");
+        navigate("/home");
       }
 
       console.log(response.data);
